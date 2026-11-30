@@ -990,16 +990,7 @@
     }
 
     function toggleLang() {
-      var html = document.documentElement;
-      if (html.getAttribute('lang') === 'ar') {
-        html.setAttribute('lang', 'en');
-        html.setAttribute('dir', 'ltr');
-        document.querySelector('.lang-toggle').textContent = 'عربي';
-      } else {
-        html.setAttribute('lang', 'ar');
-        html.setAttribute('dir', 'rtl');
-        document.querySelector('.lang-toggle').textContent = 'EN';
-      }
+      window.location.href = 'index-en.html';
     }
 
     var observer = new IntersectionObserver(function(entries) {
