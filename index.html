@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سالك - خدمات بوابات التعرفة المرورية</title>
+  <meta name="description" content="سالك - خدمات طلب وتفعيل بطاقة سالك، التحقق من المخالفات والاعتراضات، واسترجاع الحساب">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2b5ea7;
+      --primary-light: #3a7bd5;
+      --primary-dark: #1e4a8a;
+      --accent: #e8a838;
+      --bg: #ffffff;
+      --bg-page: #e8edf4;
+      --bg-card: #edf1f7;
+      --bg-card-hover: #e2e8f2;
+      --text: #1a2a3a;
+      --text-light: #5a6a7a;
+      --text-muted: #8a95a5;
+      --border: #d8dfe8;
+      --white: #ffffff;
+      --success: #2ecc71;
+      --icon-blue: #4a8fd4;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      color: var(--text);
+      background: var(--bg-page);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .menu-btn:hover { background: var(--bg-card); }
+    .menu-btn svg { width: 24px; height: 24px; fill: var(--text); }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .header-logo svg { width: 32px; height: 32px; }
+
+    .header-logo-text {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .lang-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--primary);
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-toggle:hover { background: var(--bg-card-hover); }
+
+    .lang-toggle svg { width: 16px; height: 16px; fill: var(--primary); }
+
+    /* ===== MOBILE NAV OVERLAY ===== */
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .nav-overlay.open { opacity: 1; pointer-events: all; }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 280px;
+      height: 100%;
+      background: var(--white);
+      z-index: 201;
+      transition: right 0.3s;
+      padding: 24px 20px;
+      overflow-y: auto;
+    }
+
+    .nav-overlay.open .nav-drawer { right: 0; }
+
+    .nav-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .nav-close svg { width: 24px; height: 24px; fill: var(--text); }
+
+    .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+    .nav-menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .nav-menu a:hover { background: var(--bg-card); }
+    .nav-menu a svg { width: 20px; height: 20px; fill: var(--icon-blue); }
+
+    /* ===== MAIN CONTENT ===== */
+    .page-content {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 16px 32px;
+    }
+
+    /* ===== SERVICES SECTION ===== */
+    .services-section {
+      padding: 24px 0 8px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--primary-dark);
+      text-align: right;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .service-btn {
+      background: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 20px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-btn:active { transform: scale(0.97); }
+
+    .service-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+    }
+
+    .service-icon-wrap svg { width: 26px; height: 26px; }
+
+    .service-btn span {
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-align: center;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    /* ===== TARIFF SECTION ===== */
+    .tariff-section {
+      margin-top: 20px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tariff-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tariff-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tariff-badge {
+      background: var(--bg-card);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tariff-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .tariff-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tariff-icon svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .tariff-info { flex: 1; }
+
+    .tariff-info p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .tariff-info .time {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tariff-price {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .tariff-price small {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .tariff-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 14px;
+      background: #fef9ee;
+      border-radius: 10px;
+      border: 1px solid #fcefc7;
+    }
+
+    .tariff-notice svg { width: 20px; min-width: 20px; height: 20px; fill: var(--accent); margin-top: 2px; }
+
+    .tariff-notice p {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-section {
+      margin-top: 24px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      transition: background 0.2s;
+    }
+
+    .faq-question:hover { background: var(--bg-card); }
+
+    .faq-question .num {
+      min-width: 28px;
+      height: 28px;
+      background: var(--bg-card);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .faq-question .arrow {
+      width: 20px;
+      min-width: 20px;
+      height: 20px;
+      transition: transform 0.3s;
+      fill: var(--text-muted);
+    }
+
+    .faq-item.open .faq-question .arrow { transform: rotate(180deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 20px 16px;
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.9;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin: 0 12px;
+    }
+
+    /* ===== LEGAL ===== */
+    .legal-section {
+      margin-top: 24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .legal-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .legal-sub {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    .legal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px 14px;
+      background: rgba(43,94,167,0.08);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .legal-badge svg { width: 14px; height: 14px; fill: var(--primary); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      margin-top: 24px;
+      background: var(--primary-dark);
+      color: rgba(255,255,255,0.85);
+      padding: 32px 16px 20px;
+    }
+
+    .footer-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .footer-brand-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-brand-icon svg { width: 22px; height: 22px; fill: #fff; }
+
+    .footer-brand-text {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .footer-brand-sub {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      font-weight: 600;
+    }
+
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .footer-row svg { width: 18px; min-width: 18px; height: 18px; fill: rgba(255,255,255,0.5); margin-top: 3px; }
+
+    .footer-row a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+    }
+
+    .footer-row a:hover { color: #fff; text-decoration: underline; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      opacity: 0.6;
+    }
+
+    .footer-license {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .footer-license svg { width: 12px; height: 12px; fill: currentColor; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 400px) {
+      .services-grid { gap: 8px; }
+      .service-btn { padding: 16px 8px 14px; }
+      .service-icon-wrap { width: 44px; height: 44px; }
+      .service-btn span { font-size: 0.75rem; }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="header-right">
+        <button class="menu-btn" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="القائمة">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+        </button>
+      </div>
+      <a href="#" class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>
+        <span class="header-logo-text">سالك</span>
+      </a>
+      <button class="lang-toggle" onclick="toggleLang()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+        EN
+      </button>
+    </div>
+  </header>
+
+  <!-- NAV DRAWER -->
+  <div class="nav-overlay" id="navOverlay" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="nav-drawer">
+      <button class="nav-close" onclick="document.getElementById('navOverlay').classList.remove('open')">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="#services"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>الخدمات</a></li>
+        <li><a href="#tariff"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>رسوم التعرفة</a></li>
+        <li><a href="#faq"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>الأسئلة الشائعة</a></li>
+        <li><a href="#contact"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>تواصل معنا</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="page-content">
+
+    <!-- SERVICES -->
+    <section class="services-section" id="services">
+      <h2 class="section-title fade-up">الخدمات</h2>
+      <div class="services-grid fade-up">
+
+        <button class="service-btn" onclick="alert('طلب بطاقة سالك')">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>
+          </div>
+          <span>طلب بطاقة سالك</span>
+        </button>
+
+        <button class="service-btn" onclick="alert('تفعيل بطاقة سالك')">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/></svg>
+          </div>
+          <span>تفعيل بطاقة سالك</span>
+        </button>
+
+        <button class="service-btn" onclick="alert('تقديم طلب إعفاء')">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <span>تقديم طلب إعفاء</span>
+        </button>
+
+        <button class="service-btn" onclick="alert('التحقق من الاعتراضات')">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
+          </div>
+          <span>التحقق من الاعتراضات</span>
+        </button>
+
+        <button class="service-btn" onclick="alert('التحقق من المخالفات')">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+          </div>
+          <span>التحقق من المخالفات</span>
+        </button>
+
+        <button class="service-btn" onclick="alert('استرجاع الحساب والرقم السري')">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          </div>
+          <span>استرجاع الحساب والرقم السري</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- TARIFF -->
+    <section class="tariff-section fade-up" id="tariff">
+      <div class="tariff-header">
+        <span class="tariff-title">رسوم التعرفة المرنة</span>
+        <span class="tariff-badge">خارج أوقات الذروة</span>
+      </div>
+      <div class="tariff-row">
+        <div class="tariff-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99z"/></svg>
+        </div>
+        <div class="tariff-info">
+          <p>التعرفة الحالية (غير شاملة ضريبة القيمة المضافة)</p>
+          <p class="time">08:00 م حتى 01:00 ص</p>
+        </div>
+        <div class="tariff-price">4 <small>دراهم</small></div>
+      </div>
+      <div class="tariff-notice">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <p>ابتداءً من 1 يونيو، سيتم تطبيق ضريبة القيمة المضافة بنسبة 5% على رسوم التعرفة المرنة.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <h2 class="section-title fade-up" style="margin-top:24px;">الأسئلة الشائعة</h2>
+      <div class="faq-list fade-up">
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">1</span>
+            <span style="flex:1">ما هو نظام سالك؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">سالك هو نظام تحصيل رسوم التعرفة المرورية الإلكتروني في دبي. يعمل النظام عبر بوابات إلكترونية موزعة على الطرق الرئيسية في الإمارة، ويتم خصم الرسوم تلقائياً من رصيد بطاقة سالك المثبتة على الزجاج الأمامي للمركبة.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">2</span>
+            <span style="flex:1">كيف أطلب بطاقة سالك جديدة؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">يمكنك طلب بطاقة سالك من خلال خدمة "طلب بطاقة سالك" أعلاه، أو عبر تطبيق سالك، أو بزيارة أحد مراكز خدمة العملاء المعتمدة. تبلغ قيمة البطاقة 100 درهم (50 درهم قيمة البطاقة + 50 درهم رصيد مبدئي).</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">3</span>
+            <span style="flex:1">كيف أفعّل بطاقة سالك الخاصة بي؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">لتفعيل بطاقة سالك، استخدم خدمة "تفعيل بطاقة سالك" وأدخل رقم البطاقة ورقم لوحة المركبة. تأكد من تثبيت البطاقة على الزجاج الأمامي للمركبة في المكان المخصص لها لضمان قراءتها بشكل صحيح عند المرور من البوابات.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">4</span>
+            <span style="flex:1">كم تبلغ رسوم العبور من بوابة سالك؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">تبلغ رسوم العبور 4 دراهم لكل بوابة خارج أوقات الذروة (من 8 مساءً حتى 1 صباحاً). خلال أوقات الذروة، قد تختلف الرسوم وفقاً لنظام التعرفة المرنة. الحد الأقصى اليومي للرسوم هو 24 درهماً.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">5</span>
+            <span style="flex:1">ما هي أوقات الذروة وخارج الذروة؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">أوقات الذروة هي من 6:00 صباحاً حتى 10:00 صباحاً ومن 4:00 مساءً حتى 8:00 مساءً خلال أيام العمل. خارج أوقات الذروة من 10:00 صباحاً حتى 4:00 مساءً ومن 8:00 مساءً حتى 1:00 صباحاً. أيام السبت والأحد والعطلات الرسمية تعتبر خارج أوقات الذروة.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">6</span>
+            <span style="flex:1">كيف أشحن رصيد بطاقة سالك؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">يمكنك شحن رصيد سالك عبر عدة طرق: تطبيق سالك، الموقع الإلكتروني لسالك، أجهزة الخدمة الذاتية في محطات الوقود ومراكز التسوق، الرسائل النصية القصيرة، أو عبر التحويل البنكي والدفع التلقائي.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">7</span>
+            <span style="flex:1">ماذا يحدث إذا لم يكن لدي رصيد كافٍ؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">إذا مررت من بوابة سالك بدون رصيد كافٍ، سيتم تسجيل المخالفة وفرض غرامة مالية قدرها 50 درهماً بالإضافة إلى رسوم العبور. يُنصح بتفعيل خاصية الشحن التلقائي لتجنب هذه الغرامات.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">8</span>
+            <span style="flex:1">كيف أتحقق من المخالفات المسجلة؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">يمكنك التحقق من المخالفات عبر خدمة "التحقق من المخالفات" أعلاه بإدخال رقم لوحة المركبة أو رقم حساب سالك. كما يمكنك الاطلاع على المخالفات عبر تطبيق سالك أو الموقع الإلكتروني الرسمي.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">9</span>
+            <span style="flex:1">كيف أقدم اعتراضاً على مخالفة سالك؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">لتقديم اعتراض، استخدم خدمة "التحقق من الاعتراضات" وقم بملء نموذج الاعتراض مع إرفاق المستندات الداعمة. يتم مراجعة الاعتراضات خلال 30 يوم عمل وسيتم إشعارك بالنتيجة عبر البريد الإلكتروني أو الرسائل النصية.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">10</span>
+            <span style="flex:1">كيف أسترجع حسابي أو الرقم السري؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">لاسترجاع حسابك، استخدم خدمة "استرجاع الحساب والرقم السري" وأدخل رقم الهاتف المسجل أو البريد الإلكتروني المرتبط بالحساب. سيتم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني أو رقم هاتفك.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">11</span>
+            <span style="flex:1">هل يمكنني ربط أكثر من مركبة بحساب واحد؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">نعم، يمكنك ربط عدة مركبات بحساب سالك واحد. كل مركبة تحتاج بطاقة سالك خاصة بها، لكن يمكنك إدارة جميع البطاقات والمركبات من حساب واحد وشحن الرصيد مركزياً.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">12</span>
+            <span style="flex:1">ما هي طرق الدفع المتاحة لشحن سالك؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">يقبل سالك عدة طرق للدفع تشمل: بطاقات الائتمان والخصم (فيزا، ماستركارد)، التحويل البنكي، Apple Pay، Samsung Pay، الدفع التلقائي عبر الحساب البنكي، والدفع النقدي عبر أجهزة الخدمة الذاتية.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">13</span>
+            <span style="flex:1">هل يمكنني الحصول على إعفاء من رسوم سالك؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">يمكن لبعض الفئات التقدم بطلب إعفاء من رسوم سالك مثل ذوي الإعاقة ومركبات الطوارئ والمركبات الحكومية. استخدم خدمة "تقديم طلب إعفاء" وأرفق المستندات المطلوبة لدراسة طلبك.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">14</span>
+            <span style="flex:1">هل تُطبق ضريبة القيمة المضافة على رسوم سالك؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">نعم، ابتداءً من 1 يونيو سيتم تطبيق ضريبة القيمة المضافة بنسبة 5% على رسوم التعرفة المرنة لبوابات سالك. ستنعكس الضريبة تلقائياً في كشف الحساب ولا تحتاج لأي إجراء إضافي من المستخدم.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="num">15</span>
+            <span style="flex:1">كيف أتواصل مع خدمة عملاء سالك؟</span>
+            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">يمكنك التواصل معنا عبر الهاتف على الرقم +971 50 644 7911، أو عبر البريد الإلكتروني Magdi@eurogulf.ae، أو بزيارة مقرنا في القوز الثالثة، دبي. ساعات العمل من السبت إلى الخميس، من 8 صباحاً حتى 8 مساءً.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LEGAL NAME -->
+    <section class="legal-section fade-up" id="legal">
+      <div class="legal-name">يورو جلف لفحص وتسجيل المركبات ش.ذ.م.م</div>
+      <div class="legal-sub">Euro Gulf Vehicle Inspection & Registration LLC</div>
+      <div class="legal-sub">شركة ذات مسؤولية محدودة مرخصة من دائرة الاقتصاد والسياحة - دبي</div>
+      <div class="legal-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        رخصة تجارية سارية
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>
+        </div>
+        <div>
+          <div class="footer-brand-text">يورو جلف</div>
+          <div class="footer-brand-sub">لفحص وتسجيل المركبات ش.ذ.م.م</div>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <div class="footer-row">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span>مستودع رقم 1، القوز الثالثة، بردبي، دبي، الإمارات العربية المتحدة</span>
+        </div>
+        <div class="footer-row">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <a href="tel:+971506447911" dir="ltr">+971 50 644 7911</a>
+        </div>
+        <div class="footer-row">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <a href="mailto:Magdi@eurogulf.ae">Magdi@eurogulf.ae</a>
+        </div>
+        <div class="footer-row">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          <span>السبت - الخميس: 8:00 ص - 8:00 م | الجمعة: مغلق</span>
+        </div>
+        <div class="footer-row">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+          <span>المدير: عبدالرحمن محمد طاهر محمد ولى</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 يورو جلف لفحص وتسجيل المركبات ش.ذ.م.م</span>
+        <div class="footer-license">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          رخصة رقم 1593236
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      var item = btn.parentElement;
+      var answer = item.querySelector('.faq-answer');
+      var isOpen = item.classList.contains('open');
+
+      document.querySelectorAll('.faq-item.open').forEach(function(el) {
+        el.classList.remove('open');
+        el.querySelector('.faq-answer').style.maxHeight = null;
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    }
+
+    function toggleLang() {
+      var html = document.documentElement;
+      if (html.getAttribute('lang') === 'ar') {
+        html.setAttribute('lang', 'en');
+        html.setAttribute('dir', 'ltr');
+        document.querySelector('.lang-toggle').textContent = 'عربي';
+      } else {
+        html.setAttribute('lang', 'ar');
+        html.setAttribute('dir', 'rtl');
+        document.querySelector('.lang-toggle').textContent = 'EN';
+      }
+    }
+
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(function(el) {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
