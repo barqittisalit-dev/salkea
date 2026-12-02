@@ -176,18 +176,25 @@
     .nav-menu a:hover { background: var(--bg-card); }
     .nav-menu a svg { width: 20px; height: 20px; fill: var(--icon-blue); }
 
-    /* ===== BANNER ===== */
-    .banner {
-      width: 100%;
-      overflow: hidden;
+    /* ===== COMPANY BANNER ===== */
+    .company-banner {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--white);
     }
 
-    .banner img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-      max-height: 300px;
+    .company-name {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .company-sub {
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0.85;
+      margin-top: 4px;
     }
 
     /* ===== MAIN CONTENT ===== */
@@ -554,6 +561,12 @@
     </div>
   </div>
 
+
+  <!-- COMPANY NAME -->
+  <div class="company-banner">
+    <div class="company-name">Euro Gulf</div>
+    <div class="company-sub">Vehicle Inspection & Registration LLC</div>
+  </div>
 
   <!-- MAIN CONTENT -->
   <div class="page-content">
