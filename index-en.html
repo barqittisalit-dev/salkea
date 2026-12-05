@@ -504,6 +504,107 @@
 
     /* ===== RESPONSIVE ===== */
 
+    /* ===== WELCOME POPUP ===== */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: popFadeIn 0.3s ease;
+    }
+
+    .popup-overlay.hidden { display: none; }
+
+    @keyframes popFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .popup-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      max-width: 420px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: popSlideUp 0.35s ease;
+    }
+
+    @keyframes popSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .popup-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      padding: 24px 20px 20px;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .popup-header h2 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin-bottom: 2px;
+    }
+
+    .popup-header p {
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .popup-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .popup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      background: rgba(43,94,167,0.08);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .popup-badge svg { width: 14px; height: 14px; fill: var(--primary); }
+
+    .popup-disclaimer {
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: var(--text-light);
+      text-align: left;
+      padding: 14px;
+      background: var(--bg-card);
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .popup-close-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .popup-close-btn:hover { background: var(--primary-dark); }
+
     html { scroll-behavior: smooth; }
 
     .fade-up {
@@ -814,6 +915,24 @@
     </section>
 
 
+  </div>
+
+  <!-- WELCOME POPUP -->
+  <div class="popup-overlay" id="welcomePopup">
+    <div class="popup-box">
+      <div class="popup-header">
+        <h2>Euro Gulf</h2>
+        <p>Vehicle Inspection & Registration LLC</p>
+      </div>
+      <div class="popup-body">
+        <div class="popup-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          Unified License No: 1593236
+        </div>
+        <div class="popup-disclaimer">Disclaimer: This website is an independent electronic guide and assistance platform aimed at guiding and helping users with information and details about Salik services in Dubai. We are not the official entity or the direct portal of the Salik system or the Roads and Transport Authority, and all trademarks and names mentioned are the property of their respective owners and are used for guidance purposes only.</div>
+        <button class="popup-close-btn" onclick="document.getElementById('welcomePopup').classList.add('hidden')">Agree - Continue Browsing</button>
+      </div>
+    </div>
   </div>
 
   <!-- FOOTER -->
