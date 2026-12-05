@@ -204,10 +204,8 @@
       padding: 0 16px 32px;
     }
 
-    /* ===== SERVICES SECTION ===== */
-    .services-section {
-      padding: 24px 0 8px;
-    }
+    /* ===== BLOG SECTION ===== */
+    .blog-section { padding: 24px 0 8px; }
 
     .section-title {
       font-size: 1.3rem;
@@ -217,53 +215,54 @@
       text-align: left;
     }
 
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .service-btn {
+    .blog-card {
       background: var(--white);
-      border: none;
       border-radius: var(--radius);
-      padding: 20px 12px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      text-decoration: none;
-      color: var(--text);
+      padding: 24px 20px;
       box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
     }
 
-    .service-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+    .blog-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
     }
 
-    .service-btn:active { transform: scale(0.97); }
-
-    .service-icon-wrap {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-card);
-    }
-
-    .service-icon-wrap svg { width: 26px; height: 26px; }
-
-    .service-btn span {
+    .blog-card h4 {
+      font-size: 1rem;
       font-weight: 700;
-      font-size: 0.82rem;
-      text-align: center;
-      line-height: 1.5;
       color: var(--text);
+      margin: 16px 0 10px;
+    }
+
+    .blog-card p {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .blog-card ol, .blog-card ul {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      margin: 8px 24px 14px;
+      padding: 0;
+    }
+
+    .blog-card li { margin-bottom: 6px; }
+
+    .blog-tip {
+      background: #fef9ee;
+      border: 1px solid #fcefc7;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.8;
     }
 
     /* ===== FAQ ===== */
@@ -504,12 +503,6 @@
     .footer-license svg { width: 12px; height: 12px; fill: currentColor; }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 400px) {
-      .services-grid { gap: 8px; }
-      .service-btn { padding: 16px 8px 14px; }
-      .service-icon-wrap { width: 44px; height: 44px; }
-      .service-btn span { font-size: 0.75rem; }
-    }
 
     html { scroll-behavior: smooth; }
 
@@ -571,53 +564,52 @@
   <!-- MAIN CONTENT -->
   <div class="page-content">
 
-    <!-- SERVICES -->
-    <section class="services-section" id="services">
-      <h2 class="section-title fade-up">Services</h2>
-      <div class="services-grid fade-up">
+    <!-- BLOG -->
+    <section class="blog-section" id="services">
+      <h2 class="section-title fade-up">Complete Salik Guide</h2>
+      <div class="blog-card fade-up">
+        <h3>Your Complete Guide to Salik Top-Up, Purchasing & Activating Tags in Dubai</h3>
+        <p>Salik is Dubai's electronic toll collection system that operates through toll gates on major roads. Here's everything you need to know about purchasing a tag, activating it, and topping up your balance.</p>
 
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>
-          </div>
-          <span>Order Salik Tag</span>
-        </button>
+        <h4>1. Purchasing a Salik Tag</h4>
+        <p>A Salik tag is an electronic sticker installed on your vehicle's windshield. It costs AED 100 (AED 50 for the tag + AED 50 initial balance). You can purchase it from:</p>
+        <ol>
+          <li><strong>The Official Salik App:</strong> Download the app, create an account, and order the tag for home delivery.</li>
+          <li><strong>Customer Service Centers:</strong> Visit any authorized RTA customer service center in Dubai.</li>
+          <li><strong>Gas Stations:</strong> Available at most ADNOC and ENOC stations in Dubai.</li>
+          <li><strong>Shopping Malls:</strong> Through self-service kiosks located in major malls.</li>
+          <li><strong>Salik Website:</strong> Order online and get it delivered to your doorstep.</li>
+        </ol>
 
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/></svg>
-          </div>
-          <span>Activate Salik Tag</span>
-        </button>
+        <h4>2. Activating Your Salik Tag</h4>
+        <p>After purchasing, you must activate the tag and link it to your vehicle for it to work at toll gates. Activation steps:</p>
+        <ol>
+          <li><strong>Install the Tag:</strong> Stick the Salik tag on the inside of your windshield in the designated area (behind the rearview mirror).</li>
+          <li><strong>Log In:</strong> Access the Salik app or website with your account.</li>
+          <li><strong>Enter Tag Details:</strong> Input the tag number printed on it.</li>
+          <li><strong>Enter Vehicle Details:</strong> Input your vehicle's plate number, type, and color.</li>
+          <li><strong>Confirm Activation:</strong> You'll receive a confirmation message that the tag is linked to your vehicle.</li>
+        </ol>
 
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-          </div>
-          <span>Submit Exemption Request</span>
-        </button>
+        <h4>3. Topping Up Your Salik Balance</h4>
+        <p>Maintaining sufficient balance is essential to avoid violations and fines. The minimum top-up is AED 50. Available top-up methods:</p>
+        <ol>
+          <li><strong>Salik App:</strong> The easiest and fastest way. Go to "Top Up Balance," select the amount, and pay via bank card, Apple Pay, or Samsung Pay.</li>
+          <li><strong>Salik Website:</strong> Log in, navigate to "Top Up Balance," and choose your payment method.</li>
+          <li><strong>Self-Service Kiosks:</strong> Available at gas stations and shopping malls. Enter your account or tag number and pay with cash or card.</li>
+          <li><strong>SMS:</strong> Send a text message with the desired amount to the designated Salik top-up number.</li>
+          <li><strong>Bank Transfer:</strong> Through UAE banking apps that support Salik top-up services.</li>
+          <li><strong>Auto-Recharge:</strong> Enable automatic top-up to recharge your balance when it drops below a set threshold.</li>
+        </ol>
 
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
-          </div>
-          <span>Check Objections</span>
-        </button>
-
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
-          </div>
-          <span>Check Violations</span>
-        </button>
-
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
-          </div>
-          <span>Top Up Salik Tag</span>
-        </button>
-
+        <h4>Important Tips</h4>
+        <div class="blog-tip">
+          <strong>Enable Auto-Recharge:</strong> To avoid the AED 50 fine for passing through without sufficient balance.<br>
+          <strong>Ensure Proper Installation:</strong> An incorrectly installed tag won't be read and will be recorded as a violation.<br>
+          <strong>Daily Maximum is AED 24:</strong> No matter how many gates you pass through, fees won't exceed AED 24 per day.<br>
+          <strong>Monitor Your Balance:</strong> Enable low-balance notifications through the app to top up on time.<br>
+          <strong>One Tag Per Vehicle:</strong> Each vehicle needs its own Salik tag, but you can manage multiple tags from one account.
+        </div>
       </div>
     </section>
 

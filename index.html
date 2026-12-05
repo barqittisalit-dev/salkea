@@ -204,10 +204,8 @@
       padding: 0 16px 32px;
     }
 
-    /* ===== SERVICES SECTION ===== */
-    .services-section {
-      padding: 24px 0 8px;
-    }
+    /* ===== BLOG SECTION ===== */
+    .blog-section { padding: 24px 0 8px; }
 
     .section-title {
       font-size: 1.3rem;
@@ -217,53 +215,54 @@
       text-align: right;
     }
 
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .service-btn {
+    .blog-card {
       background: var(--white);
-      border: none;
       border-radius: var(--radius);
-      padding: 20px 12px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      text-decoration: none;
-      color: var(--text);
+      padding: 24px 20px;
       box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
     }
 
-    .service-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+    .blog-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
     }
 
-    .service-btn:active { transform: scale(0.97); }
-
-    .service-icon-wrap {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-card);
-    }
-
-    .service-icon-wrap svg { width: 26px; height: 26px; }
-
-    .service-btn span {
+    .blog-card h4 {
+      font-size: 1rem;
       font-weight: 700;
-      font-size: 0.82rem;
-      text-align: center;
-      line-height: 1.5;
       color: var(--text);
+      margin: 16px 0 10px;
+    }
+
+    .blog-card p {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .blog-card ol, .blog-card ul {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      margin: 8px 24px 14px;
+      padding: 0;
+    }
+
+    .blog-card li { margin-bottom: 6px; }
+
+    .blog-tip {
+      background: #fef9ee;
+      border: 1px solid #fcefc7;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.8;
     }
 
     /* ===== TARIFF SECTION ===== */
@@ -604,12 +603,6 @@
     .footer-license svg { width: 12px; height: 12px; fill: currentColor; }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 400px) {
-      .services-grid { gap: 8px; }
-      .service-btn { padding: 16px 8px 14px; }
-      .service-icon-wrap { width: 44px; height: 44px; }
-      .service-btn span { font-size: 0.75rem; }
-    }
 
     html { scroll-behavior: smooth; }
 
@@ -671,53 +664,52 @@
   <!-- MAIN CONTENT -->
   <div class="page-content">
 
-    <!-- SERVICES -->
-    <section class="services-section" id="services">
-      <h2 class="section-title fade-up">الخدمات</h2>
-      <div class="services-grid fade-up">
+    <!-- BLOG -->
+    <section class="blog-section" id="services">
+      <h2 class="section-title fade-up">دليل سالك الشامل</h2>
+      <div class="blog-card fade-up">
+        <h3>دليلك الشامل لتعبئة سالك وشراء وتفعيل البطاقة في دبي</h3>
+        <p>نظام سالك هو نظام تحصيل رسوم التعرفة المرورية الإلكتروني في دبي، ويعمل عبر بوابات إلكترونية موزعة على الطرق الرئيسية. إليك كل ما تحتاج معرفته عن شراء البطاقة وتفعيلها وتعبئة رصيدها.</p>
 
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>
-          </div>
-          <span>طلب بطاقة سالك</span>
-        </button>
+        <h4>أولاً: شراء بطاقة سالك</h4>
+        <p>بطاقة سالك هي ملصق إلكتروني يُثبّت على الزجاج الأمامي للمركبة. تبلغ قيمتها 100 درهم (50 درهم ثمن البطاقة + 50 درهم رصيد مبدئي). يمكنك شراؤها من:</p>
+        <ol>
+          <li><strong>تطبيق سالك الرسمي:</strong> حمّل التطبيق من متجر التطبيقات، أنشئ حساباً، واطلب البطاقة لتصلك حتى باب بيتك.</li>
+          <li><strong>مراكز خدمة العملاء:</strong> زُر أي مركز خدمة عملاء معتمد من هيئة الطرق والمواصلات في دبي.</li>
+          <li><strong>محطات الوقود:</strong> متوفرة في معظم محطات أدنوك وإينوك في دبي.</li>
+          <li><strong>المراكز التجارية:</strong> عبر أجهزة الخدمة الذاتية المنتشرة في المولات الكبرى.</li>
+          <li><strong>الموقع الإلكتروني لسالك:</strong> اطلبها أونلاين واستلمها عبر التوصيل.</li>
+        </ol>
 
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/></svg>
-          </div>
-          <span>تفعيل بطاقة سالك</span>
-        </button>
+        <h4>ثانياً: تفعيل بطاقة سالك</h4>
+        <p>بعد شراء البطاقة، يجب تفعيلها وربطها بمركبتك حتى تعمل بشكل صحيح عند المرور من البوابات. خطوات التفعيل:</p>
+        <ol>
+          <li><strong>ثبّت البطاقة:</strong> ألصق بطاقة سالك على الزجاج الأمامي من الداخل في المنطقة المحددة (خلف المرآة الداخلية).</li>
+          <li><strong>سجّل الدخول:</strong> ادخل على تطبيق سالك أو الموقع الإلكتروني بحسابك.</li>
+          <li><strong>أدخل بيانات البطاقة:</strong> أدخل رقم البطاقة المطبوع عليها (Tag Number).</li>
+          <li><strong>أدخل بيانات المركبة:</strong> أدخل رقم لوحة المركبة ونوعها ولونها.</li>
+          <li><strong>أكّد التفعيل:</strong> ستصلك رسالة تأكيد بنجاح ربط البطاقة بالمركبة.</li>
+        </ol>
 
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-          </div>
-          <span>تقديم طلب إعفاء</span>
-        </button>
+        <h4>ثالثاً: تعبئة رصيد سالك</h4>
+        <p>يجب الحفاظ على رصيد كافٍ في حسابك لتجنب المخالفات والغرامات. الحد الأدنى للتعبئة 50 درهماً. طرق التعبئة المتاحة:</p>
+        <ol>
+          <li><strong>تطبيق سالك:</strong> الطريقة الأسهل والأسرع. ادخل على "تعبئة الرصيد"، اختر المبلغ، وادفع بالبطاقة البنكية أو Apple Pay أو Samsung Pay.</li>
+          <li><strong>الموقع الإلكتروني لسالك:</strong> سجّل الدخول واذهب لقسم "تعبئة الرصيد" واختر طريقة الدفع.</li>
+          <li><strong>أجهزة الخدمة الذاتية:</strong> متوفرة في محطات الوقود والمراكز التجارية. أدخل رقم حسابك أو رقم البطاقة وادفع نقداً أو بالبطاقة.</li>
+          <li><strong>الرسائل النصية:</strong> أرسل رسالة نصية بالمبلغ المطلوب إلى الرقم المخصص لشحن سالك.</li>
+          <li><strong>التحويل البنكي:</strong> عبر تطبيقات البنوك الإماراتية التي تدعم خدمة شحن سالك.</li>
+          <li><strong>الدفع التلقائي:</strong> فعّل خاصية الشحن التلقائي لتعبئة رصيدك تلقائياً عند وصوله لحد معين.</li>
+        </ol>
 
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
-          </div>
-          <span>التحقق من الاعتراضات</span>
-        </button>
-
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
-          </div>
-          <span>التحقق من المخالفات</span>
-        </button>
-
-        <button class="service-btn">
-          <div class="service-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a8fd4"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
-          </div>
-          <span>تعبئة بطاقة سالك</span>
-        </button>
-
+        <h4>نصائح مهمة</h4>
+        <div class="blog-tip">
+          <strong>فعّل الشحن التلقائي:</strong> لتجنب غرامة 50 درهماً عند المرور بدون رصيد كافٍ.<br>
+          <strong>تأكد من تثبيت البطاقة بشكل صحيح:</strong> البطاقة المثبتة بشكل خاطئ لن تُقرأ وستُسجّل كمخالفة.<br>
+          <strong>الحد الأقصى اليومي 24 درهماً:</strong> مهما عبرت من بوابات، لن تتجاوز الرسوم 24 درهماً في اليوم.<br>
+          <strong>راقب رصيدك بانتظام:</strong> فعّل إشعارات انخفاض الرصيد عبر التطبيق لتتعبأ في الوقت المناسب.<br>
+          <strong>بطاقة واحدة لكل مركبة:</strong> كل مركبة تحتاج بطاقة سالك خاصة بها، لكن يمكنك إدارة عدة بطاقات من حساب واحد.
+        </div>
       </div>
     </section>
 
