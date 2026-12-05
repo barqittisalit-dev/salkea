@@ -604,106 +604,57 @@
 
     /* ===== RESPONSIVE ===== */
 
-    /* ===== WELCOME POPUP ===== */
-    .popup-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.15);
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      animation: popFadeIn 0.3s ease;
-    }
-
-    .popup-overlay.hidden { display: none; }
-
-    @keyframes popFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .popup-box {
+    /* ===== WELCOME BANNER ===== */
+    .welcome-banner {
       background: var(--white);
-      border-radius: var(--radius);
-      max-width: 420px;
-      width: 100%;
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      animation: popSlideUp 0.35s ease;
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
     }
 
-    @keyframes popSlideUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .popup-header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      padding: 24px 20px 20px;
+    .welcome-inner {
+      max-width: 600px;
+      margin: 0 auto;
       text-align: center;
-      color: var(--white);
     }
 
-    .popup-header h2 {
-      font-size: 1.3rem;
+    .welcome-company {
+      font-size: 1.1rem;
       font-weight: 900;
+      color: var(--primary-dark);
       margin-bottom: 2px;
     }
 
-    .popup-header p {
+    .welcome-sub {
       font-size: 0.85rem;
       font-weight: 600;
-      opacity: 0.85;
+      color: var(--text-light);
+      margin-bottom: 10px;
     }
 
-    .popup-body {
-      padding: 20px;
-      text-align: center;
-    }
-
-    .popup-badge {
+    .welcome-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 16px;
+      padding: 4px 14px;
       background: rgba(43,94,167,0.08);
       border-radius: 100px;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--primary);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
-    .popup-badge svg { width: 14px; height: 14px; fill: var(--primary); }
+    .welcome-badge svg { width: 13px; height: 13px; fill: var(--primary); }
 
-    .popup-disclaimer {
-      font-size: 0.82rem;
+    .welcome-disclaimer {
+      font-size: 0.78rem;
       line-height: 1.8;
-      color: var(--text-light);
+      color: var(--text-muted);
       text-align: right;
-      padding: 14px;
+      padding: 10px 14px;
       background: var(--bg-card);
-      border-radius: 10px;
-      margin-bottom: 18px;
+      border-radius: 8px;
     }
-
-    .popup-close-btn {
-      width: 100%;
-      padding: 14px;
-      background: var(--primary);
-      color: var(--white);
-      border: none;
-      border-radius: 10px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .popup-close-btn:hover { background: var(--primary-dark); }
 
     html { scroll-behavior: smooth; }
 
@@ -755,6 +706,18 @@
     </div>
   </div>
 
+
+  <!-- WELCOME BANNER -->
+  <div class="welcome-banner">
+    <div class="welcome-inner">
+      <div class="welcome-company">يورو جلف لفحص وتسجيل المركبات ش.ذ.م.م</div>
+      <div class="welcome-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        رخصة موحدة رقم: 1593236
+      </div>
+      <div class="welcome-disclaimer">إخلاء مسؤولية: هذا الموقع هو منصة دليل ومساعدة إلكترونية مستقلة يهدف إلى توجيه ومساعدة المستخدمين بمعلومات وتفاصيل حول خدمات سالك في دبي. نحن لسنا الجهة الرسمية أو البوابة المباشرة لنظام سالك أو هيئة الطرق والمواصلات، وجميع العلامات التجارية والأسماء المذكورة هي ملك لأصحابها وتُستخدم بغرض التوجيه والإرشاد فقط.</div>
+    </div>
+  </div>
 
   <!-- COMPANY NAME -->
   <div class="company-banner">
@@ -1016,24 +979,6 @@
     </section>
 
 
-  </div>
-
-  <!-- WELCOME POPUP -->
-  <div class="popup-overlay" id="welcomePopup">
-    <div class="popup-box">
-      <div class="popup-header">
-        <h2>يورو جلف</h2>
-        <p>لفحص وتسجيل المركبات ش.ذ.م.م</p>
-      </div>
-      <div class="popup-body">
-        <div class="popup-badge">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-          رخصة موحدة رقم: 1593236
-        </div>
-        <div class="popup-disclaimer">إخلاء مسؤولية: هذا الموقع هو منصة دليل ومساعدة إلكترونية مستقلة يهدف إلى توجيه ومساعدة المستخدمين بمعلومات وتفاصيل حول خدمات سالك في دبي. نحن لسنا الجهة الرسمية أو البوابة المباشرة لنظام سالك أو هيئة الطرق والمواصلات، وجميع العلامات التجارية والأسماء المذكورة هي ملك لأصحابها وتُستخدم بغرض التوجيه والإرشاد فقط.</div>
-        <button class="popup-close-btn" onclick="document.getElementById('welcomePopup').classList.add('hidden')">موافق - متابعة التصفح</button>
-      </div>
-    </div>
   </div>
 
   <!-- FOOTER -->
